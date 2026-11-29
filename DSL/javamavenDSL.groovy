@@ -1,9 +1,9 @@
 job('Java Maven App DSL') {
     description('Java Maven App con DSL para el curso de Jenkins')
     scm {
-        git('https://github.com/macloujulian/simple-java-maven-app.git', 'master') { node ->
-            node / gitConfigName('macloujulian')
-            node / gitConfigEmail('macloujulian@gmail.com')
+        git('https://github.com/angel8610/test_maven_jenkins.git', 'master') { node ->
+            node / gitConfigName('angel8610')
+            node / gitConfigEmail('donatoangel.bautista@gmail.com')
         }
     }
     steps {
@@ -17,13 +17,14 @@ job('Java Maven App DSL') {
         }
         shell('''
           echo "Entrega: Desplegando la aplicación" 
-          java -jar "/var/jenkins_home/workspace/Java Maven App DSL/target/my-app-1.0-SNAPSHOT.jar"
+          java -jar "/var/jenkins_home/workspace/App Java With Maven/target/my-app-1.0-SNAPSHOT.jar"
         ''')  
     }
     publishers {
         archiveArtifacts('target/*.jar')
         archiveJunit('target/surefire-reports/*.xml')
-	slackNotifier {
+		mailer('donatoangel.bautista@gmail.com', true, true)
+		/**slackNotifier {
             notifyAborted(true)
             notifyEveryFailure(true)
             notifyNotBuilt(false)
@@ -39,6 +40,6 @@ job('Java Maven App DSL') {
             commitInfoChoice('NONE')
             teamDomain(null)
             authToken(null)
-       }
+       }*/
     }
 }
