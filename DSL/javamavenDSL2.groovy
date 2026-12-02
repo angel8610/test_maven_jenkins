@@ -1,9 +1,22 @@
-job('Java Maven App DSL 2') {
+job('Java Maven App DSL') {
     description('Java Maven App con DSL para el curso de Jenkins')
+  	customWorkspace('/var/jenkins_home/workspace/Java Maven App DSL')
     scm {
-        git('https://github.com/macloujulian/simple-java-maven-app.git', 'master') { node ->
-            node / gitConfigName('macloujulian')
-            node / gitConfigEmail('macloujulian@gmail.com')
+        /**git('https://github.com/angel8610/test_maven_jenkins.git', 'main') { node ->
+            node / gitConfigName('angel8610')
+            node / gitConfigEmail('donatoangel.bautista@gmail.com')
+        }*/
+        git {
+            remote {
+                url('https://github.com/angel8610/test_maven_jenkins.git')
+            }
+            branch('*/main')
+            extensions {
+                userIdentity {
+                    name('angel8610')
+                    email('donatoangel.bautista@gmail.com')
+                }
+            }
         }
     }
     steps {
@@ -15,15 +28,20 @@ job('Java Maven App DSL 2') {
           mavenInstallation('mavenjenkins')
           goals('test')
         }
-        shell('''
+        /**shell('''
           echo "Entrega: Desplegando la aplicación" 
-          java -jar "/var/jenkins_home/workspace/Java Maven App DSL 2/target/my-app-1.0-SNAPSHOT.jar"
-        ''')  
+          java -jar "$WORKSPACE/target/my-app-1.0-SNAPSHOT.jar"
+        ''')*/
+      	shell('''
+          echo "Entrega: Desplegando la aplicación" 
+          java -jar "/var/jenkins_home/workspace/Java Maven App DSL/target/my-app-1.0-SNAPSHOT.jar"
+        ''')
     }
     publishers {
         archiveArtifacts('target/*.jar')
         archiveJunit('target/surefire-reports/*.xml')
-	slackNotifier {
+		mailer('donatoangel.bautista@gmail.com', true, true)
+		/**slackNotifier {
             notifyAborted(true)
             notifyEveryFailure(true)
             notifyNotBuilt(false)
@@ -39,6 +57,6 @@ job('Java Maven App DSL 2') {
             commitInfoChoice('NONE')
             teamDomain(null)
             authToken(null)
-       }
+       }*/
     }
 }
