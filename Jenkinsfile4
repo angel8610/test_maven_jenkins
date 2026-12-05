@@ -56,17 +56,26 @@ pipeline {
         }
     }
     post {
-        success {
-            mailer('donatoangel.bautista@gmail.com', true, true)
-            // slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
+        /**success {
+            slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
         }
         failure {
-            mailer('donatoangel.bautista@gmail.com', true, true)
-            // slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
+            slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
         }
         always {
-            mailer('donatoangel.bautista@gmail.com', true, true)
-            // slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
+            slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
+        }*/
+        always {
+            emailext(
+                to: 'donatoangel.bautista@gmail.com',
+                subject: "Jenkins Build ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                    <p>El build <b>${env.JOB_NAME} #${env.BUILD_NUMBER}</b> ha finalizado.</p>
+                    <p><b>Estado:</b> ${currentBuild.currentResult}</p>
+                    <p>Revisa los detalles en la consola: <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
+                """,
+                mimeType: 'text/html'
+            )
         }
     }
 }
