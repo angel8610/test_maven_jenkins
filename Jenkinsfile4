@@ -41,8 +41,8 @@ pipeline {
         stage('Docker Build & Push') {
           steps {
             script {  
-              docker.withRegistry('https://registry.hub.docker.com', 'docker-hub') {
-                def appmavenjenkins = docker.build("macloujulian/mavenjenkins:${gitcommit}", ".")
+              docker.withRegistry('https://registry.hub.docker.com', 'f96c4ce7-e946-4126-a61b-3d5e5a89b2c2') {
+                def appmavenjenkins = docker.build("angel86/mavenjenkins:${gitcommit}", ".")
                 appmavenjenkins.push()
               }
             }  
@@ -50,19 +50,23 @@ pipeline {
         }
         stage('Deploy') {
             steps {
+                sh 'chmod +x ./jenkins/scripts/deliver.sh'
                 sh './jenkins/scripts/deliver.sh'
             }
         }
     }
     post {
-        success { 
-            slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
+        success {
+            mailer('donatoangel.bautista@gmail.com', true, true)
+            // slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
         }
         failure {
-            slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
+            mailer('donatoangel.bautista@gmail.com', true, true)
+            // slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
         }
         always {
-            slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
-        }    
+            mailer('donatoangel.bautista@gmail.com', true, true)
+            // slackSend message: "Build Started - ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"
+        }
     }
 }
