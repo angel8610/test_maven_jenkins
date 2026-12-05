@@ -36,8 +36,8 @@ pipeline {
         stage('Docker Build & Push') {
           steps {
             script {  
-              docker.withRegistry('https://registry.hub.docker.com', 'docker-hub') {
-                def appmavenjenkins = docker.build("macloujulian/mavenjenkins:${gitcommit}", ".")
+              docker.withRegistry('https://registry.hub.docker.com', 'f96c4ce7-e946-4126-a61b-3d5e5a89b2c2') {
+                def appmavenjenkins = docker.build("angel86/mavenjenkins:${gitcommit}", ".")
                 appmavenjenkins.push()
               }
             }  
